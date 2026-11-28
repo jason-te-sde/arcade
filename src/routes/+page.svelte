@@ -13,7 +13,7 @@
 <p>
 	Hi, I'm Jason Te, a graduate student in Computer Science at Northeastern University. This site is
 	my arcade: over the semester it will grow to hold four small games. So far there is a hand-built
-	mini crossword and a game of 2048. Have a look around, and feel free to reach out.
+	mini crossword, a game of 2048, and two-player Battleship. Have a look around, and feel free to reach out.
 </p>
 
 <section>
@@ -31,6 +31,15 @@
 		{/if}
 	</p>
 	<p><a href={resolve('/2048')}>Play 2048</a></p>
+</section>
+
+<section>
+	<h2>Play Battleship</h2>
+	<p>
+		Challenge another player, or the AI, to a game of Battleship. Create an account to start a game;
+		anyone can watch games that are over.
+	</p>
+	<p><a href={resolve('/games/battleship')}>Play Battleship</a></p>
 </section>
 
 <style>
