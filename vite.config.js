@@ -1,5 +1,4 @@
-import process from 'node:process';
-import adapter from '@sveltejs/adapter-static';
+import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
@@ -11,11 +10,8 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter({ fallback: '404.html' }),
-			paths: {
-				// GitHub Pages serves the site from /<repo-name>; the deploy workflow sets BASE_PATH
-				base: process.argv.includes('dev') ? '' : process.env.BASE_PATH
-			}
+			// adapter-node builds a Node server, so pages can load data and handle forms on every request
+			adapter: adapter()
 		})
 	]
 });
