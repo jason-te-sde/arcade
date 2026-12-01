@@ -2,7 +2,8 @@
 
 My CS5610 arcade, built with SvelteKit (Svelte 5). It has the mini crossword, 2048, and multiplayer Battleship (Project 3).
 
-- Backend: https://github.com/jason-te-sde/jason-te-arcade-api
+- Live site: https://jason-te-arcade.onrender.com
+- Backend: https://github.com/jason-te-sde/jason-te-arcade-api (live at https://jason-te-arcade-api.onrender.com)
 - Game logic package: [@jason-te-sde/arcade-core](https://www.npmjs.com/package/@jason-te-sde/arcade-core)
 
 ## How it works
