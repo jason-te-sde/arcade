@@ -1,6 +1,24 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { decodeOauthCookie, encodeOauthCookie, newState, sameState } from './oauth.js';
+import { isRedirect } from '@sveltejs/kit';
+import { decodeOauthCookie, encodeOauthCookie, newState, redirectToGithub, sameState } from './oauth.js';
+
+test('redirectToGithub sends the browser to GitHub (an external redirect SvelteKit allows)', () => {
+	let thrown;
+	try {
+		redirectToGithub({ clientId: 'Ov23liExample', origin: 'https://arcade.example', state: 'st4te' });
+	} catch (err) {
+		thrown = err;
+	}
+	assert.ok(isRedirect(thrown), `expected a redirect, got ${thrown}`);
+	assert.equal(thrown.status, 302);
+	const url = new URL(thrown.location);
+	assert.equal(url.origin + url.pathname, 'https://github.com/login/oauth/authorize');
+	assert.equal(url.searchParams.get('client_id'), 'Ov23liExample');
+	assert.equal(url.searchParams.get('redirect_uri'), 'https://arcade.example/login/github/callback');
+	assert.equal(url.searchParams.get('scope'), 'read:user user:email');
+	assert.equal(url.searchParams.get('state'), 'st4te');
+});
 
 test('the OAuth cookie round-trips state and redirectTo', () => {
 	const value = encodeOauthCookie({ state: 'abc123', redirectTo: '/games/the-mind/x?y=1' });

@@ -158,6 +158,15 @@ export class MindConnection {
 			this.pending = false;
 			if (payload.code === 'interrupted') this.interrupted = true;
 			this.error = payload.message;
+		} else if (type === 'closing') {
+			// The service is closing this socket with a code. Render's proxy drops the
+			// close frame (the browser would only see 1006, 20 seconds later), so act on
+			// the code now and close from this side.
+			const ws = this.#ws;
+			this.#ws = null;
+			this.pending = false;
+			ws?.close(1000, 'Closed by the service');
+			this.#closed(payload.code);
 		}
 	}
 

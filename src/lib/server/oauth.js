@@ -1,4 +1,5 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
+import { redirect } from '@sveltejs/kit';
 
 // Server-only helpers for "Continue with GitHub".
 // The state value is stored in an httpOnly cookie before the redirect to GitHub
@@ -29,6 +30,22 @@ export function decodeOauthCookie(value) {
 export function sameState(a, b) {
 	if (typeof a !== 'string' || typeof b !== 'string' || a === '' || b === '') return false;
 	return timingSafeEqual(createHash('sha256').update(a).digest(), createHash('sha256').update(b).digest());
+}
+
+/**
+ * Sends the browser to GitHub's consent page. Throws SvelteKit's redirect.
+ * @param {{ clientId: string, origin: string, state: string }} options
+ * @returns {never}
+ */
+export function redirectToGithub({ clientId, origin, state }) {
+	const authorize = new URL('https://github.com/login/oauth/authorize');
+	authorize.searchParams.set('client_id', clientId);
+	authorize.searchParams.set('redirect_uri', `${origin}/login/github/callback`);
+	authorize.searchParams.set('scope', 'read:user user:email');
+	authorize.searchParams.set('state', state);
+	authorize.searchParams.set('allow_signup', 'true');
+	// SvelteKit 3 refuses external redirects unless their origin is allowed
+	redirect(302, authorize.toString(), { external: ['https://github.com'] });
 }
 
 export function oauthCookieOptions(url) {
