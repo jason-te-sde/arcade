@@ -7,6 +7,7 @@
 		401: 'Log in to see this game',
 		403: 'This game is private',
 		404: 'Page not found',
+		409: 'This game has already started',
 		503: 'The game server is waking up'
 	};
 
@@ -38,6 +39,12 @@
 	<p><a class="button" href={loginHref}>Log in</a></p>
 {:else if page.status === 403}
 	<p>You're not one of the players in this game. You can watch it once it's finished.</p>
+{:else if page.status === 409}
+	<p>
+		Only the players who were in the room when it started can open this game. Start a new room, or join
+		an open one.
+	</p>
+	<p><a class="button" href={resolve('/games/the-mind')}>See The Mind rooms</a></p>
 {:else if page.status >= 500}
 	<p>
 		<button class="button" onclick={retry} disabled={retrying}>
@@ -46,4 +53,7 @@
 	</p>
 {/if}
 
-<p><a href={resolve('/games/battleship')}>Back to Battleship games</a> · <a href={resolve('/')}>Home</a></p>
+<p>
+	<a href={resolve('/games/the-mind')}>The Mind</a> · <a href={resolve('/games/battleship')}>Battleship</a> ·
+	<a href={resolve('/')}>Home</a>
+</p>

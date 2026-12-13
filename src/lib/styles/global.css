@@ -76,6 +76,12 @@
 	--sunk-bg: #2b1212;
 	--sunk-ink: #ffffff;
 	--target-ink: #0a58ca;
+
+	/* The Mind: violet, so it reads as its own game; text pairs meet 4.5:1 */
+	--mind: #6d28d9;
+	--mind-dark: #4c1d95;
+	--mind-bg: #f5f3ff;
+	--mind-line: #c4b5fd;
 }
 
 *,

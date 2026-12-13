@@ -14,6 +14,11 @@
 			label: 'Battleship',
 			match: (id) => id?.startsWith('/games/battleship') ?? false
 		},
+		{
+			route: '/games/the-mind',
+			label: 'The Mind',
+			match: (id) => id?.startsWith('/games/the-mind') ?? false
+		},
 		{ route: '/about', label: 'About', match: (id) => id === '/about' },
 		{ route: '/contact', label: 'Contact', match: (id) => id === '/contact' }
 	];

@@ -2,6 +2,9 @@
 	import '#lib/styles/global.css';
 	import { onMount } from 'svelte';
 	import { navigating } from '$app/state';
+	import { resolve } from '$app/paths';
+	import { env } from '$env/dynamic/public';
+	import { healthUrl } from '#lib/mind/urls.js';
 	import favicon from '#lib/assets/favicon.svg';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import SiteFooter from '#lib/components/SiteFooter.svelte';
@@ -11,6 +14,21 @@
 
 	// Restore the saved 2048 game on any page, so the home page can show the best score too
 	onMount(() => game.load());
+
+	// Render's free tier puts the API and the realtime service to sleep. Nudge both
+	// awake once per tab, as soon as someone opens the site, never on a timer.
+	onMount(() => {
+		try {
+			if (sessionStorage.getItem('arcade-woke')) return;
+			sessionStorage.setItem('arcade-woke', '1');
+		} catch {
+			// storage blocked: wake anyway
+		}
+		fetch(resolve('/wake'), { method: 'POST' }).catch(() => {});
+		if (env.PUBLIC_REALTIME_URL) {
+			fetch(healthUrl(env.PUBLIC_REALTIME_URL), { mode: 'no-cors', cache: 'no-store' }).catch(() => {});
+		}
+	});
 </script>
 
 <svelte:head>
