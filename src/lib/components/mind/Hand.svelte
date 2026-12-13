@@ -19,11 +19,20 @@
 				</li>
 			{/each}
 		</ol>
-		<button class="button play" onclick={() => onplay(lowest)} disabled={disabled || pending}>
+		<!-- aria-disabled, not disabled: a disabled button drops keyboard focus, and in
+		     a game about timing the player must not have to find it again -->
+		<button
+			class="button play"
+			aria-disabled={disabled || pending}
+			aria-describedby={disabled && reason ? 'play-reason' : undefined}
+			onclick={() => {
+				if (!disabled && !pending) onplay(lowest);
+			}}
+		>
 			{pending ? 'Playing...' : `Play ${lowest}`}
 		</button>
 		{#if disabled && reason}
-			<p class="hint">{reason}</p>
+			<p class="hint" id="play-reason">{reason}</p>
 		{/if}
 	{/if}
 </section>
@@ -79,7 +88,7 @@
 		background-color: var(--mind-dark);
 	}
 
-	.play:disabled {
+	.play[aria-disabled='true'] {
 		cursor: not-allowed;
 		background-color: var(--color-text-muted);
 		border-color: var(--color-text-muted);

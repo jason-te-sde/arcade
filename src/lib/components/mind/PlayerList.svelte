@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * players: [{ username, connected, cardCount?, removed? }]
-	 * showCards: show how many cards each player holds (never the values)
+	 * you: the viewer's user id. showCards: show how many cards each player holds (never the values)
 	 */
 	let { players = [], you = '', showCards = false, label = 'Players' } = $props();
 
@@ -11,11 +11,11 @@
 </script>
 
 <ul class="players" aria-label={label}>
-	{#each players as player (player.userId ?? player.username)}
+	{#each players as player (player.userId)}
 		<li class:off={!player.connected || player.removed}>
 			<span class="avatar" aria-hidden="true">{player.username.slice(0, 1).toUpperCase()}</span>
 			<span class="name">
-				{player.username}{#if player.username === you}{' '}<span class="you">(you)</span>{/if}
+				{player.username}{#if player.userId === you}{' '}<span class="you">(you)</span>{/if}
 			</span>
 			{#if showCards}
 				<span class="count">{player.removed ? 'left the game' : cards(player.cardCount)}</span>

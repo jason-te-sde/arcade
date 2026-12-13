@@ -14,7 +14,7 @@
 
 	let room = $derived(data.room);
 	let roomId = $derived(data.room.id);
-	let me = $derived(data.user?.username ?? '');
+	let me = $derived(data.user?.id ?? '');
 	let shouldConnect = $derived(data.room.isMember && data.room.status !== 'finished');
 
 	/** @type {MindConnection | null} */

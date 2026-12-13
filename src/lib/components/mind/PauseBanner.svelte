@@ -19,7 +19,7 @@
 
 <div class="banner" role="status">
 	<strong>Paused.</strong>
-	{#each waitingFor as person (person.username)}
+	{#each waitingFor as person (person.userId)}
 		<span>
 			Waiting for {person.username} to reconnect{#if person.secondsLeft !== null}
 				<span aria-hidden="true">: {left(person.secondsLeft)} left</span>{/if}.

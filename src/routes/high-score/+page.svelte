@@ -46,7 +46,7 @@
 				</tr>
 			</thead>
 			<tbody>
-				{#each result.scores as score, i (score.username)}
+				{#each result.scores as score, i (i)}
 					<tr>
 						<td>{i + 1}</td>
 						<th scope="row">{score.username}</th>
