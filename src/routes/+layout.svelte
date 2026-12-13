@@ -26,7 +26,11 @@
 		}
 		fetch(resolve('/wake'), { method: 'POST' }).catch(() => {});
 		if (PUBLIC_REALTIME_URL) {
-			fetch(healthUrl(PUBLIC_REALTIME_URL), { mode: 'no-cors', cache: 'no-store' }).catch(() => {});
+			// /health allows this site by CORS. Read the body: an unread no-cors response
+			// never counts as finished, so Lighthouse waited 45 s for every page.
+			fetch(healthUrl(PUBLIC_REALTIME_URL), { cache: 'no-store' })
+				.then((res) => res.text())
+				.catch(() => {});
 		}
 	});
 </script>
