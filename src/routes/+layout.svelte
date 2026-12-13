@@ -3,7 +3,7 @@
 	import { onMount } from 'svelte';
 	import { navigating } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { env } from '$env/dynamic/public';
+	import { PUBLIC_REALTIME_URL } from '$app/env/public';
 	import { healthUrl } from '#lib/mind/urls.js';
 	import favicon from '#lib/assets/favicon.svg';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
@@ -25,8 +25,8 @@
 			// storage blocked: wake anyway
 		}
 		fetch(resolve('/wake'), { method: 'POST' }).catch(() => {});
-		if (env.PUBLIC_REALTIME_URL) {
-			fetch(healthUrl(env.PUBLIC_REALTIME_URL), { mode: 'no-cors', cache: 'no-store' }).catch(() => {});
+		if (PUBLIC_REALTIME_URL) {
+			fetch(healthUrl(PUBLIC_REALTIME_URL), { mode: 'no-cors', cache: 'no-store' }).catch(() => {});
 		}
 	});
 </script>

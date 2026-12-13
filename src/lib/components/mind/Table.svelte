@@ -28,13 +28,13 @@
 	</dl>
 
 	<div class="pile">
-		<p class="label" id="pile-label">Top of the pile</p>
+		<p class="label">Top of the pile</p>
 		{#if game.pileTop === null}
-			<div class="card empty" aria-labelledby="pile-label">
+			<div class="card empty">
 				<span class="visually-hidden">No cards yet</span><span aria-hidden="true">–</span>
 			</div>
 		{:else}
-			<div class="card" aria-labelledby="pile-label">{game.pileTop}</div>
+			<div class="card">{game.pileTop}</div>
 		{/if}
 	</div>
 

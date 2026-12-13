@@ -2,7 +2,7 @@
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { env } from '$env/dynamic/public';
+	import { PUBLIC_REALTIME_URL } from '$app/env/public';
 	import { MindConnection } from '#lib/mind/connection.svelte.js';
 	import Announcer from '#lib/components/mind/Announcer.svelte';
 	import Hand from '#lib/components/mind/Hand.svelte';
@@ -34,11 +34,11 @@
 	// One socket while you're a member of a room that isn't over
 	$effect(() => {
 		if (!shouldConnect) return;
-		if (!env.PUBLIC_REALTIME_URL) {
+		if (!PUBLIC_REALTIME_URL) {
 			setupError = 'The game server address is not set up (PUBLIC_REALTIME_URL).';
 			return;
 		}
-		const live = new MindConnection({ roomId, realtimeUrl: env.PUBLIC_REALTIME_URL, fetchTicket });
+		const live = new MindConnection({ roomId, realtimeUrl: PUBLIC_REALTIME_URL, fetchTicket });
 		connection = live;
 		return () => {
 			live.destroy();

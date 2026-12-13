@@ -168,7 +168,9 @@ export class MindConnection {
 			const old = before.members.find((m) => m.userId === member.userId);
 			if (!old) parts.push(`${member.username} joined the room.`);
 			else if (old.connected && !member.connected) parts.push(`${member.username} disconnected.`);
-			else if (!old.connected && member.connected) parts.push(`${member.username} is back.`);
+			else if (!old.connected && member.connected) {
+				parts.push(after.status === 'waiting' ? `${member.username} is here.` : `${member.username} is back.`);
+			}
 		}
 		if (parts.length) this.announcement = parts.join(' ');
 	}
@@ -190,11 +192,14 @@ export class MindConnection {
 		}
 		if (game.status === 'level-complete' && old?.status !== 'level-complete') parts.push('Level cleared!');
 		if (game.paused && !old?.paused) {
-			parts.push(`Paused while ${game.waitingFor.map((w) => w.username).join(' and ')} reconnect.`);
+			const names = game.waitingFor.map((w) => w.username);
+			parts.push(`Paused until ${names.join(' and ')} ${names.length === 1 ? 'is' : 'are'} back.`);
 		}
-		if (!game.paused && old?.paused) parts.push('Everyone is back. Play on.');
 		const removed = game.players.filter((p) => p.removed && !old?.players.find((o) => o.userId === p.userId)?.removed);
 		for (const p of removed) parts.push(`${p.username} left the game. Their cards were discarded.`);
+		if (!game.paused && old?.paused && !game.outcome) {
+			parts.push(removed.length > 0 ? 'Play on.' : 'Everyone is back. Play on.');
+		}
 		if (game.outcome && !old?.outcome) {
 			parts.push(
 				game.outcome === 'won'

@@ -15,7 +15,7 @@
 		<li class:off={!player.connected || player.removed}>
 			<span class="avatar" aria-hidden="true">{player.username.slice(0, 1).toUpperCase()}</span>
 			<span class="name">
-				{player.username}{#if player.username === you}<span class="you"> (you)</span>{/if}
+				{player.username}{#if player.username === you}{' '}<span class="you">(you)</span>{/if}
 			</span>
 			{#if showCards}
 				<span class="count">{player.removed ? 'left the game' : cards(player.cardCount)}</span>

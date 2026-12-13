@@ -251,10 +251,10 @@
 			border-top: 1px solid var(--color-border);
 		}
 
+		/* two rows of four, so every link stays readable and tappable at 320px */
 		ul {
 			display: grid;
-			grid-auto-flow: column;
-			grid-auto-columns: 1fr;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
 			gap: 0;
 		}
 
@@ -267,6 +267,9 @@
 			justify-content: center;
 			padding: 0 var(--space-1);
 			font-size: var(--font-size-xs);
+			text-align: center;
+			white-space: normal;
+			line-height: 1.2;
 		}
 
 		.account a,
