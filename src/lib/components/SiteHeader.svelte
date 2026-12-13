@@ -19,6 +19,7 @@
 			label: 'The Mind',
 			match: (id) => id?.startsWith('/games/the-mind') ?? false
 		},
+		{ route: '/high-score', label: 'High scores', match: (id) => id === '/high-score' },
 		{ route: '/about', label: 'About', match: (id) => id === '/about' },
 		{ route: '/contact', label: 'Contact', match: (id) => id === '/contact' }
 	];

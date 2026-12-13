@@ -1,5 +1,6 @@
 <script>
 	import { enhance } from '$app/forms';
+	import GithubButton from '#lib/components/GithubButton.svelte';
 	import { resolve } from '$app/paths';
 
 	let { data, form } = $props();
@@ -68,6 +69,10 @@
 			{#if submitting}<span class="spinner" aria-hidden="true"></span> Creating account...{:else}Create account{/if}
 		</button>
 	</form>
+
+	{#if data.githubEnabled}
+		<GithubButton redirectTo={data.redirectTo} label="Sign up with GitHub" />
+	{/if}
 
 	<p>
 		Already have an account?

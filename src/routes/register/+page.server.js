@@ -1,11 +1,12 @@
 import { fail, redirect } from '@sveltejs/kit';
+import { env } from '$env/dynamic/private';
 import { api } from '#lib/server/api.js';
 import { SESSION_COOKIE, safeRedirect, sessionCookieOptions } from '#lib/server/session.js';
 
 export function load({ locals, url }) {
 	const redirectTo = safeRedirect(url.searchParams.get('redirectTo'));
 	if (locals.user) redirect(303, redirectTo);
-	return { redirectTo };
+	return { redirectTo, githubEnabled: Boolean(env.GITHUB_CLIENT_ID) };
 }
 
 export const actions = {

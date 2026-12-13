@@ -1,11 +1,22 @@
 import { fail, redirect } from '@sveltejs/kit';
+import { env } from '$env/dynamic/private';
 import { api } from '#lib/server/api.js';
 import { SESSION_COOKIE, safeRedirect, sessionCookieOptions } from '#lib/server/session.js';
+
+const GITHUB_ERRORS = {
+	email_in_use: 'An account with this email already exists. Log in with your password.',
+	no_verified_email: 'Your GitHub account has no verified email address.',
+	github_state: "That GitHub login expired or didn't start here. Please try again.",
+	github_cancelled: 'GitHub login was cancelled.',
+	github_off: "GitHub login isn't set up on this site yet. Use your email and password.",
+	github_failed: "GitHub login didn't work. Please try again."
+};
 
 export function load({ locals, url }) {
 	const redirectTo = safeRedirect(url.searchParams.get('redirectTo'));
 	if (locals.user) redirect(303, redirectTo);
-	return { redirectTo };
+	const githubError = GITHUB_ERRORS[url.searchParams.get('error') ?? ''] ?? null;
+	return { redirectTo, githubError, githubEnabled: Boolean(env.GITHUB_CLIENT_ID) };
 }
 
 export const actions = {
